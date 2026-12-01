@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ক্রিম অ্যান্ড ক্রাম্ব - হোমমেড কেক শপ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fff6f8;
+            color: #3b2329;
+        }
+        /* হেডার */
+        header {
+            background-color: #c94a6a;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(201, 74, 106, 0.2);
+        }
+        header h1 {
+            font-size: 23px;
+            letter-spacing: 0.5px;
+        }
+        .cart-btn {
+            background-color: #fff6f8;
+            color: #c94a6a;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+        .cart-btn:hover {
+            background-color: #ffe3ea;
+        }
+        /* ব্যানার */
+        .hero {
+            background: linear-gradient(rgba(59, 35, 41, 0.6), rgba(59, 35, 41, 0.6)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        /* ক্যাটাগরি বাটন */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 22px 15px;
+            flex-wrap: wrap;
+        }
+        .cat-btn {
+            padding: 8px 18px;
+            border: 1.5px solid #c94a6a;
+            background: white;
+            color: #c94a6a;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #c94a6a;
+            color: white;
+        }
+        /* কেক গ্রিড */
+        .cake-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            padding: 10px 5% 50px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        .cake-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(201, 74, 106, 0.08);
+            transition: transform 0.25s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #fce4ec;
+        }
+        .cake-card:hover {
+            transform: translateY(-5px);
+        }
+        .cake-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+        .cake-info {
+            padding: 15px;
+        }
+        .cake-info h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+            color: #3b2329;
+        }
+        .cake-info p {
+            font-size: 13.5px;
+            color: #6d5259;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px 15px;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #c94a6a;
+        }
+        .add-btn {
+            background: #c94a6a;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .add-btn:hover {
+            background: #ab3754;
+        }
+        /* কার্ট পপআপ (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 14px;
+            padding: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f3d6de;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #3b2329;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #f3d6de;
+            padding-bottom: 8px;
+        }
+        .qty-controls button {
+            padding: 2px 8px;
+            margin: 0 4px;
+            cursor: pointer;
+            border: 1px solid #c94a6a;
+            background: #fff6f8;
+            color: #c94a6a;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .customer-form input, .customer-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #e2c2ca;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .whatsapp-btn {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        .whatsapp-btn:hover {
+            background: #1ebe5d;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #3b2329;
+            color: #fff6f8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎂 ক্রিম অ্যান্ড ক্রাম্ব</h1>
+        <button class="cart-btn" onclick="toggleCart()">🛒 কার্ট (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <section class="hero">
+        <h2>প্রতিটি বিশেষ মুহূর্তের জন্য তাজা ও সুস্বাদু কেক</h2>
+        <p>হোমমেড চকলেট, ক্রিম ও কাস্টম কেক — অর্ডার করুন সহজেই!</p>
+    </section>
+
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterCakes('all', this)">সব কেক</button>
+        <button class="cat-btn" onclick="filterCakes('chocolate', this)">চকলেট কেক</button>
+        <button class="cat-btn" onclick="filterCakes('cream-fruit', this)">ক্রিম ও ফ্রুট কেক</button>
+        <button class="cat-btn" onclick="filterCakes('custom', this)">কাস্টম ও বার্থডে</button>
+    </div>
+
+    <div class="cake-container" id="cake-list">
+        <!-- জাভাস্ক্রিপ্ট দিয়ে কেকগুলো এখানে লোড হবে -->
+    </div>
+
+    <!-- কার্ট মডাল -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>আপনার কেক অর্ডার</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items"></div>
+            <h4 style="margin-top: 15px; text-align: right;">মোট বিল: ৳<span id="total-price">0</span></h4>
+            
+            <div class="customer-form">
+                <input type="text" id="cust-name" placeholder="আপনার নাম লিখুন *" required>
+                <input type="text" id="cust-phone" placeholder="মোবাইল নম্বর *" required>
+                <textarea id="cust-address" rows="2" placeholder="ডেলিভারি ঠিকানা ও কেকের ওপর লেখা/নোট (যদি থাকে)" required></textarea>
+            </div>
+
+            <button class="whatsapp-btn" onclick="orderViaWhatsApp()">📲 WhatsApp-এ অর্ডার পাঠান</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; ২০২৬ ক্রিম অ্যান্ড ক্রাম্ব কেক শপ | সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+
+    <script>
+        // কেকের তালিকা (এখান থেকে নাম, ওজন/পরিমাণ, দাম, বর্ণনা ও ছবি সহজেই বদলাতে পারবে)
+        const cakes = [
+            {
+                id: 1,
+                name: "ডার্ক চকলেট ফাজ কেক (১ পাউন্ড)",
+                category: "chocolate",
+                price: 850,
+                desc: "গাঢ় চকলেট গান্যাশ ও নরম স্পঞ্জের তৈরি প্রিমিয়াম হোমমেড কেক।",
+                img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "রেড ভেলভেট ক্রিম চিজ কেক (১ পাউন্ড)",
+                category: "custom",
+                price: 950,
+                desc: "জন্মদিন বা বিশেষ অনুষ্ঠানের জন্য মসৃণ ক্রিম চিজ ফ্রস্টিংসহ কেক।",
+                img: "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "স্ট্রবেরি ভ্যানিলা হুইপড কেক (১ পাউন্ড)",
+                category: "cream-fruit",
+                price: 780,
+                desc: "হালকা ও মিষ্টি হুইপড ক্রিম আর ফ্রেশ স্ট্রবেরির দারুণ কম্বিনেশন।",
+                img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "চকলেট ট্রাফল কেক (২ পাউন্ড)",
+                category: "chocolate",
+                price: 1650,
+                desc: "পারিবারিক আয়োজন বা বড় সেলিব্রেশনের জন্য রিচ চকলেট ট্রাফল কেক।",
+                img: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "কাস্টম থিম বার্থডে কেক (১.৫ পাউন্ড)",
+                category: "custom",
+                price: 1250,
+                desc: "পছন্দের রঙ ও মেসেজ অনুযায়ী কাস্টমাইজড বার্থডে কেক (অর্ডার নোট দিন)।",
+                img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "কাপকেক বক্স (৬ পিস অ্যাসর্টেড)",
+                category: "cream-fruit",
+                price: 540,
+                desc: "ভ্যানিলা, চকলেট ও স্ট্রবেরি ক্রিম টপিংসহ ৬ পিস নরম কাপকেক।",
+                img: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        function displayCakes(filter = 'all') {
+            const cakeList = document.getElementById('cake-list');
+            cakeList.innerHTML = '';
+            
+            const filteredCakes = filter === 'all' ? cakes : cakes.filter(c => c.category === filter);
+
+            filteredCakes.forEach(cake => {
+                cakeList.innerHTML += `
+                    <div class="cake-card">
+                        <img src="${cake.img}" alt="${cake.name}">
+                        <div class="cake-info">
+                            <h3>${cake.name}</h3>
+                            <p>${cake.desc}</p>
+                        </div>
+                        <div class="price-row">
+                            <span class="price">৳${cake.price}</span>
+                            <button class="add-btn" onclick="addToCart(${cake.id})">+ কার্টে যোগ করুন</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCakes(category, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            displayCakes(category);
+        }
+
+        function addToCart(id) {
+            const item = cakes.find(c => c.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+
+            const cartItemsDiv = document.getElementById('cart-items');
+            cartItemsDiv.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align:center; color:#888;">কার্টে কোনো কেক যোগ করা হয়নি!</p>';
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                cartItemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>৳${item.price} x ${item.qty}</small>
+                        </div>
+                        <div class="qty-controls">
+                            <button onclick="changeQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('total-price').innerText = total;
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+            updateCartUI();
+        }
+
+        function orderViaWhatsApp() {
+            if (cart.length === 0) {
+                alert("দয়া করে আগে অন্তত একটি কেক কার্টে যোগ করুন!");
+                return;
+            }
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !address) {
+                alert("দয়া করে আপনার নাম, ফোন নম্বর এবং ঠিকানা/নোট লিখুন!");
+                return;
+            }
+
+            // এখানে তোমার WhatsApp নম্বর দাও (880 সহ)
+            const shopWhatsAppNumber = "8801700000000"; 
+
+            let message = `*নতুন কেক অর্ডার!* 🎂\n\n`;
+            message += `*কাস্টমারের নাম:* ${name}\n`;
+            message += `*ফোন:* ${phone}\n`;
+            message += `*ঠিকানা ও নোট:* ${address}\n\n`;
+            message += `*অর্ডারকৃত কেক:*\n`;
+
+            let total = 0;
+            cart.forEach((item, i) => {
+                message += `${i + 1}. ${item.name} (${item.qty} টি) - ৳${item.price * item.qty}\n`;
+                total += item.price * item.qty;
+            });
+
+            message += `\n*সর্বমোট বিল:* ৳${total}`;
+
+            const url = `https://wa.me/${shopWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        displayCakes();
+    </script>
+</body>
+</html>
